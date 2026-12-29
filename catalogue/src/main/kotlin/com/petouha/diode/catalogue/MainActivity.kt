@@ -21,7 +21,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        open(intent)
+        if (savedInstanceState == null) {
+            open(intent)
+        } else {
+            page = Page.entries.find { it.name == savedInstanceState.getString("page") }
+            light = savedInstanceState.getBoolean("light")
+        }
         setContent {
             LaunchedEffect(light) {
                 val transparent = android.graphics.Color.TRANSPARENT
@@ -34,6 +39,7 @@ class MainActivity : ComponentActivity() {
                 key(page) {
                     when (page) {
                         null -> Index(light, { light = it }, { page = it })
+                        Page.Board -> BoardPage()
                         Page.Battery -> BatteryPage()
                         Page.Timer -> TimerPage()
                         Page.Player -> PlayerPage()
@@ -49,6 +55,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("page", page?.name)
+        outState.putBoolean("light", light)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         open(intent)
@@ -61,6 +73,7 @@ class MainActivity : ComponentActivity() {
 }
 
 enum class Page(val title: String) {
+    Board("Widget Studio"),
     Battery("Battery"),
     Timer("Timer"),
     Player("Music player"),

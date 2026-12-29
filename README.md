@@ -5,13 +5,28 @@
 A dot-matrix design system for Android (Compose) and the web, inspired by Nothing OS. For any app that
 shows something you can count: a charge, a duration, a track, a budget.
 
-This branch adds **[Theme lab](#theme-lab)** for trying a design on four interactive screens and
-exporting its tokens to CSS, Compose, SwiftUI, Flutter and JSON.
+**[Widget studio](docs/widgets.md)** lets you assemble a screen once and use it in Web Components,
+Jetpack Compose or Flutter. [Theme lab](#theme-lab) supplies colors, spacing and corners.
 The [original catalogue](https://petouha.github.io/diode/) and [Studio](https://petouha.github.io/diode/studio/) are hosted upstream.
 
 **Diode is an independent project. It is not made, endorsed or approved by Nothing Technology.**
 
-<p align="center"><img src="docs/images/screens.png" alt="Four screens made with Diode: a battery, a focus timer, a music player and a budget"></p>
+## Widget studio
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 -d web
+```
+
+Open [Widget studio](http://127.0.0.1:8000/boards/). Select **+** for a blank screen, or open
+**Screen options → Open Orbit example** to try all six widgets. Drag the layers to rearrange them.
+Each screen has a live preview and exports to HTML, JSON, Kotlin and Dart.
+
+![Widget studio with an orbital clock, countdown, breathing guide and waveform slider](docs/images/widget-studio.png)
+
+[Use the library in an app](docs/widgets.md) · [Download the Orbit layout](web/boards/orbit.json)
+· [Read the design guidelines](docs/design-system.md)
+
+## Repository
 
 | Folder       | What it holds                                                                   |
 | ------------ | ------------------------------------------------------------------------------- |
@@ -19,8 +34,9 @@ The [original catalogue](https://petouha.github.io/diode/) and [Studio](https://
 | `design/`    | Diode for Android, in Compose.                                                  |
 | `money/`     | Optional, for Android: how amounts are written, and a keypad to type them.      |
 | `catalogue/` | A small Android app that shows every component.                                 |
-| `web/lib/`   | Diode for the web: one style sheet and thirteen HTML elements, no framework. Money is apart, in `money.js` and `money.css`. |
+| `web/lib/`   | Diode for the web: Web Components and styles, with optional widgets and money modules. |
 | `web/`       | The showcase, Diode Studio and the interactive examples in `screens/`. |
+| `web/boards/` | Widget studio, the Orbit example and the standalone Flutter renderer. |
 | `web/theme/` | Theme lab, a local editor for cross-platform design tokens. |
 | `drawings/`  | Dot drawings, to open in the studio.                                            |
 
@@ -50,7 +66,7 @@ Each platform keeps its own components and interaction code.
 ## On the web
 
 ```bash
-npm install github:Petouha/diode
+npm install github:xOrb1t/diode#feature/widget-studio
 ```
 
 ```js

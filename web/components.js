@@ -4,6 +4,7 @@
 // `html` is both what the page renders and the code it shows, and `run` is both what it executes and
 // the script it shows: an example cannot differ from its code.
 import { closeOnBackdrop, closeOnPull, toast } from "./lib/diode.js";
+import "./lib/widgets.js";
 import { withSymbol } from "./lib/money.js";
 
 const months = [["Aug", 10, "August"], ["Sep", 3, "September"], ["Oct", 6, "October"], ["Nov", 11, "November", "over"], ["Dec", 7, "December"]];
@@ -13,6 +14,52 @@ const column = ([label, used, name, over = ""], checked, caption = "") => `  <la
   </label>`;
 
 export const groups = [
+  {
+    name: "Screens",
+    components: [
+      {
+        id: "board", name: "Widget board", isNew: true,
+        keywords: "studio animation widget clock timer switch breathe level matrix flutter",
+        text: "Build a screen from animated widgets. Try the controls, then open Widget studio to arrange your own.",
+        thumb: `<diode-dots text="12:30" large></diode-dots>`,
+        setup: `import "@petouha/diode/diode.css";
+import "@petouha/diode/widgets";`,
+        examples: [
+          {
+            html: `<diode-board id="morning"></diode-board>
+<a href="boards/">Open Widget studio</a>`,
+            run() {
+              document.querySelector("#morning").layout = {
+                version: 1, name: "Morning", mode: "dark", accent: "#D71921", radius: 24, gap: 12,
+                widgets: [
+                  { id: "clock", kind: "clock", label: "Local time", span: 2, value: 1 },
+                  { id: "tea", kind: "timer", label: "Tea", span: 1, value: 3 },
+                  { id: "pause", kind: "breathe", label: "Breathe", span: 1, value: 8 },
+                ],
+              };
+            },
+            android: `DiodeBoard(source = screenJson, onAction = ::onWidgetAction)`,
+          },
+          {
+            title: "Individual widget",
+            html: `<diode-widget id="lamp"></diode-widget>`,
+            run() {
+              const lamp = document.querySelector("#lamp");
+              lamp.widget = { id: "light", kind: "switch", label: "Reading light", span: 2, value: 0 };
+              lamp.addEventListener("diode-action", (event) => console.log(event.detail));
+            },
+            android: `DiodeWidget(source = widgetJson, onAction = ::onWidgetAction)`,
+          },
+        ],
+        api: [
+          ["layout", "property", "", "Pass a version 1 screen object or its JSON string to <diode-board>."],
+          ["widget", "property", "", "Pass one widget object to <diode-widget>."],
+          ["diode-action", "event", "", "Bubbles with id, kind, action and an integer value in detail."],
+        ],
+        rules: ["Use a stable ID for each widget.", "Use the same JSON for Web Components, Jetpack Compose and Flutter."],
+      },
+    ],
+  },
   {
     name: "Actions",
     components: [

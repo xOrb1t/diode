@@ -221,7 +221,7 @@ const pages = menu.flatMap(([, list]) => list);
 
 $$(".side").forEach((side) => {
   side.innerHTML = menu.map(([name, list]) => `<div><p>${name}</p>${list.map((p) => `<a href="#${p.id}">${p.name}${p.isNew ? "<em>New</em>" : ""}</a>`).join("")}</div>`).join("") +
-    '<div><p>Tools</p><a href="studio/">Studio, to draw in dots</a><a href="theme/">Theme lab</a><a href="https://github.com/Petouha/diode">GitHub</a></div>';
+    '<div><p>Tools</p><a href="boards/">Widget studio</a><a href="studio/">Studio, to draw in dots</a><a href="theme/">Theme lab</a><a href="https://github.com/Petouha/diode">GitHub</a></div>';
 });
 
 // ---- navigation ----

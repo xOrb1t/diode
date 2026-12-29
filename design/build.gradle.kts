@@ -32,5 +32,6 @@ dependencies {
     api(libs.compose.animation)
     implementation(libs.activity.compose)
     implementation(libs.haze)
+    implementation("com.google.code.gson:gson:2.11.0")
     testImplementation(libs.junit)
 }

@@ -96,7 +96,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 27vw, 4
   .bar h1 { font-size: 18px; }
   .brand { font-size: 0; gap: 0; }
   .brand img { width: 32px; height: 32px; }
-  .slash, .studio span, .wide { display: none; }
+  .slash, .studio span, .studio.boards, .wide { display: none; }
   .studio { width: 48px; justify-content: center; }
   .bar button { padding: 8px 14px; font-size: 15px; gap: 6px; }
   #sheet { padding: 18px; }

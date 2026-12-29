@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "Orbit",
+  "mode": "dark",
+  "accent": "#D71921",
+  "radius": 24,
+  "gap": 12,
+  "widgets": [
+    {
+      "id": "w1",
+      "kind": "clock",
+      "label": "Local time",
+      "span": 2,
+      "value": 1
+    },
+    {
+      "id": "w2",
+      "kind": "timer",
+      "label": "Focus",
+      "span": 1,
+      "value": 25
+    },
+    {
+      "id": "w3",
+      "kind": "breathe",
+      "label": "Breathe",
+      "span": 1,
+      "value": 8
+    },
+    {
+      "id": "w4",
+      "kind": "level",
+      "label": "Volume",
+      "span": 2,
+      "value": 64
+    },
+    {
+      "id": "w5",
+      "kind": "switch",
+      "label": "Quiet mode",
+      "span": 1,
+      "value": 0
+    },
+    {
+      "id": "w6",
+      "kind": "matrix",
+      "label": "Matrix",
+      "span": 1,
+      "value": 0
+    }
+  ]
+}

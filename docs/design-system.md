@@ -91,6 +91,17 @@ The native downloads are standalone constants. Use the JSON route to regenerate 
 Compose and web library files together. Font family names refer to fonts you register in the app.
 Drawings and font files stay separate from the theme.
 
+### Interactive widget boards
+
+The [widget library](widgets.md) groups related actions into two columns. A wide tile occupies a
+row on its own. Preserve reading order when wrapping tiles, even if that leaves an empty cell.
+Give the most important figure the wide slot. Use the same ID when a widget moves.
+
+Motion should communicate something the user can check. The orbit tracks seconds, the timer
+sweeps while running and the breathing flower expands on inhalation. With reduced motion the
+phase text carries the cue. A level and a switch report intent to the host app. The host owns
+permissions and any change to a real device.
+
 ## Dots
 
 ### `DotText`: the figure, and labels
@@ -372,6 +383,7 @@ white to black, and so do the lit dots. States keep their meaning and their orde
 
 | Component | Android | Web |
 | --------- | ------- | --- |
+| interactive screens | `DiodeBoard`, `DiodeWidget` | `<diode-board>`, `<diode-widget>` (also available as a Flutter `DiodeBoard`) |
 | tiles | `TileGrid`, `Tile`, `FigureTile`, `PillTile`, `RoundTile` | `.diode-tiles`, `.diode-tile--square`, `--dial`, `--pill`, `--round`, `--banner` |
 | a figure that shrinks to fit | `DiodeText(shrinks = true)`, `FigureTile` | `<diode-fit>` |
 | dots and icons | `DotText`, `DiodeIcon` | `<diode-dots>`, `<diode-icon>` |
@@ -407,6 +419,7 @@ readers work without code. A `<diode-…>` element only exists for what CSS cann
 | [nothing-os5-concepts](https://github.com/newpink-cell/nothing-os5-concepts), Yehia Seyam | the dot character table (`tokens/dots.json`), some icon outlines, the meter, the keypad and the glass frame | MIT |
 | [Currency](https://github.com/Earendel-lab/Currency), Earendel Lab | ideas, no code: the long press that clears everything, a different vibration for each kind of gesture | GPL 3.0 |
 | [Geist](https://github.com/vercel/geist-font), Vercel | the typeface | OFL 1.1 |
+| [Gson](https://github.com/google/gson) | Parsing exported screen layouts in Compose | Apache 2.0 |
 | [Haze](https://github.com/chrisbanes/haze), Chris Banes | the blur, as a dependency | Apache 2.0 |
 
 The grid of 100 dots and the rules on this page are Diode's own. Diode is an
