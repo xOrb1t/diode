@@ -5,7 +5,9 @@
 A dot-matrix design system for Android (Compose) and the web, inspired by Nothing OS. For any app that
 shows something you can count: a charge, a duration, a track, a budget.
 
-**[See it live](https://petouha.github.io/diode/)**, and draw your own dots in [Diode Studio](https://petouha.github.io/diode/studio/).
+This branch adds **[Theme lab](#theme-lab)** for trying a design on four interactive screens and
+exporting its tokens to CSS, Compose, SwiftUI, Flutter and JSON.
+The [original catalogue](https://petouha.github.io/diode/) and [Studio](https://petouha.github.io/diode/studio/) are hosted upstream.
 
 **Diode is an independent project. It is not made, endorsed or approved by Nothing Technology.**
 
@@ -18,10 +20,32 @@ shows something you can count: a charge, a duration, a track, a budget.
 | `money/`     | Optional, for Android: how amounts are written, and a keypad to type them.      |
 | `catalogue/` | A small Android app that shows every component.                                 |
 | `web/lib/`   | Diode for the web: one style sheet and thirteen HTML elements, no framework. Money is apart, in `money.js` and `money.css`. |
-| `web/`       | The showcase site, Diode Studio, and `screens/`, four full screens made with it. |
+| `web/`       | The showcase, Diode Studio and the interactive examples in `screens/`. |
+| `web/theme/` | Theme lab, a local editor for cross-platform design tokens. |
 | `drawings/`  | Dot drawings, to open in the studio.                                            |
 
 When to use a dot, a color or a surface, and why: [docs/design-system.md](docs/design-system.md).
+
+## Theme lab
+
+Run this from the repository root with Python 3.
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 -d web
+```
+
+Open [Theme lab](http://127.0.0.1:8000/theme/) in a modern browser. Start the Dotform timer,
+change the accent and move a slider. The timer keeps running. Use the tabs to try the same
+settings on Focus, Music and Battery. Narrow screens have a switch for the light and dark previews.
+
+![Dotform in light and dark with Theme lab’s live color, layout and contrast controls](docs/images/theme-lab.png)
+
+To make your own icon, open **Drawing** in Dotform, place dots in Studio and select
+**Use in Theme lab**. The design settings and drawing stay in this browser. You can restore the
+sample flower without losing the Studio draft. For an SVG or PNG of the drawing, use Studio.
+
+Choose **Export theme** to copy or download [the tokens for your app](docs/design-system.md#theme-lab).
+Each platform keeps its own components and interaction code.
 
 ## On the web
 

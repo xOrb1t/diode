@@ -67,6 +67,30 @@ everywhere, but it responds like the other switches of the system it lives in.
 
 Sizes have no unit: `dp` and `sp` on Android, `px` and `rem` on the web, points on iOS.
 
+### Theme lab
+
+[Run the editor locally](../README.md#theme-lab) to try changes before committing to a palette.
+The two Dotform previews share design settings and a drawing. Each has its own timer and switches.
+The clock uses local time. Focus, Music and Battery use sample data.
+
+The accent is a starting point for each color scheme. The lab adjusts a fill to reach 3:1 against
+the page, the card and lit dots. It picks black or white for text on the fill. The two **Aa**
+readings show the lowest contrast of accent text across page, card and control, with a target of
+4.5:1. Reset restores the library's original values. A card radius below the usual inner radius
+also reduces the inner radius.
+
+| Download | How to use it |
+| --- | --- |
+| `tokens.css` | Load after `diode.css` with `class="diode"` on the root. Use `var(--diode-edge)` for the screen's inline padding and `var(--diode-between-cards)` for its grid gap. |
+| `DiodeTokens.kt` | Set the package and add to a Compose module. Use `DiodeTokens.radiusCard` in dp and `DiodeTokens.bodySize` in sp. |
+| `DiodeTokens.swift` | Add to a SwiftUI app target. Read the environment color scheme to choose `DiodeTokens.darkPage` or `DiodeTokens.lightPage`. Sizes use points. |
+| `diode_tokens.dart` | Import into a Flutter app using Dart 3 or later. Select colors by theme brightness. Use `DiodeTokens.spaceEdge` in logical pixels. |
+| `diode.json` | To adopt a design in a copy of Diode, replace `tokens/diode.json`, run `python3 tokens/generate.py` and review the generated changes. Run the [project checks](../CONTRIBUTING.md#run-the-tests). |
+
+The native downloads are standalone constants. Use the JSON route to regenerate Diode's own
+Compose and web library files together. Font family names refer to fonts you register in the app.
+Drawings and font files stay separate from the theme.
+
 ## Dots
 
 ### `DotText`: the figure, and labels

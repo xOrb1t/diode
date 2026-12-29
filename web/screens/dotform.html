@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" class="diode">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dotform</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../lib/fonts.css">
+<link rel="stylesheet" href="../lib/diode.css">
+<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="dotform.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 class="diode-title">Today</h1>
+    <diode-dots text="DOTFORM" label="Dotform"></diode-dots>
+  </header>
+  <div class="diode-tiles">
+    <div class="diode-tile diode-tile--banner">
+      <div class="clock">
+        <diode-dots large id="time"></diode-dots>
+        <p class="diode-support" id="date"></p>
+      </div>
+      <svg class="planet" viewBox="-145 -145 290 290" aria-hidden="true">
+        <g transform="rotate(-29)">
+          <path class="orbit" d="M-153 0A153 45 0 0 1 153 0"/>
+          <circle r="100" fill="var(--diode-card)"/>
+          <g id="sphere" fill="currentColor"></g>
+          <g class="orbit">
+            <path d="M153 0A153 45 0 0 1 -153 0" class="gap"/>
+            <path d="M153 0A153 45 0 0 1 -153 0"/>
+            <circle cx="123.5" cy="26.5" r="14.7" fill="var(--diode-signal)" stroke="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <a class="diode-tile diode-tile--square" href="../studio/" target="_top" aria-label="Edit drawing in Diode Studio">
+      <div class="tile-title">Drawing<diode-icon name="edit"></diode-icon></div>
+      <svg id="drawing" viewBox="0 0 240 240" aria-hidden="true"></svg>
+    </a>
+    <section class="diode-tile diode-tile--square" aria-label="Focus timer">
+      <h2 class="tile-title">Timer</h2>
+      <button type="button" class="diode-icon-button" id="reset" aria-label="Reset timer"><diode-icon name="restart"></diode-icon></button>
+      <div class="dial">
+        <svg id="ticks" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <span id="remaining" role="timer">25:00</span>
+        <button type="button" class="diode-icon-button" id="run" aria-label="Start timer"><diode-icon name="play"></diode-icon></button>
+      </div>
+    </section>
+  </div>
+  <section class="display">
+    <h2 class="diode-heading">Display</h2>
+    <div class="diode-list">
+      <label class="diode-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+        <span>24-hour time</span><input type="checkbox" class="diode-switch" role="switch" id="hours" checked>
+      </label>
+      <label class="diode-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-30 12 12)"/></svg>
+        <span>Show orbit</span><input type="checkbox" class="diode-switch" role="switch" id="orbit" checked>
+      </label>
+    </div>
+  </section>
+</main>
+<script type="module" src="dotform.js"></script>
+</body>
+</html>

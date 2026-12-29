@@ -1,7 +1,21 @@
-/* The frame the four demo screens share. The components all come from ../lib. */
+/* The frame the demo screens share. The components all come from ../lib. */
 html { scrollbar-width: none; }
 body { margin: 0; }
 main { display: grid; gap: 12px; max-width: 480px; margin: auto; padding: 52px 14px 116px; }
 h1 { padding: 0 6px 10px; }
 .back { position: absolute; top: 8px; padding: 12px 6px; color: var(--diode-text-muted); font: var(--diode-support); }
 .left { display: grid; gap: 14px; }
+
+/* A narrow preview or wider insets can leave just 110px for a half-width tile. */
+.diode-tiles { container-type: inline-size; }
+@container (max-width: 356px) {
+  .diode-tile--pill { flex-direction: column; padding: 0; gap: 0; }
+  .diode-tile--pill .diode-title { font-size: 26px; line-height: 1.15; }
+}
+@container (max-width: 310px) {
+  .diode-tile--square:has(> diode-dots + div) {
+    padding: 12px 10px; align-items: center; text-align: center;
+  }
+  .diode-tile--square .diode-title { font-size: 9cqi; line-height: 1.15; }
+  .diode-tile--square .diode-support { line-height: 1.2; }
+}

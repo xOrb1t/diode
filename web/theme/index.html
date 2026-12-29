@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="diode" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme lab · Diode</title>
+<meta name="description" content="Try one palette on two live app screens. Export Diode tokens for CSS, Compose, SwiftUI or Flutter.">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../lib/fonts.css">
+<link rel="stylesheet" href="../lib/diode.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Diode components"><img src="../icon.svg" width="36" height="36" alt="">Diode</a>
+  <span class="slash" aria-hidden="true">/</span>
+  <h1>Theme lab</h1>
+  <nav aria-label="Tools">
+    <a class="studio" href="../studio/" aria-label="Draw in Studio"><diode-icon name="edit"></diode-icon><span>Dot studio</span></a>
+    <button class="diode-button diode-button--primary" id="export" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      <span>Export<span class="wide"> theme</span></span>
+    </button>
+  </nav>
+</header>
+<main>
+  <section class="canvas" aria-label="Interactive previews">
+    <fieldset class="diode-segmented" id="examples" aria-label="Example screen">
+      <label><input type="radio" name="example" value="dotform" checked>Dotform</label>
+      <label><input type="radio" name="example" value="timer">Focus</label>
+      <label><input type="radio" name="example" value="player">Music</label>
+      <label><input type="radio" name="example" value="battery">Battery</label>
+    </fieldset>
+    <div class="previews" data-view="light">
+      <div class="screen" data-mode="light">
+        <iframe title="Light preview" name="diode-screen" src="../screens/dotform.html"></iframe>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</span>
+      </div>
+      <div class="screen" data-mode="dark">
+        <iframe title="Dark preview" name="diode-screen" src="../screens/dotform.html"></iframe>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>Dark</span>
+      </div>
+    </div>
+    <fieldset class="diode-segmented" id="mode" aria-label="Preview mode">
+      <label><input type="radio" name="view" value="light" checked>Light</label>
+      <label><input type="radio" name="view" value="dark">Dark</label>
+    </fieldset>
+  </section>
+  <aside class="inspector" aria-label="Theme settings">
+    <div class="heading">
+      <h2 class="diode-title">Appearance</h2>
+      <button id="reset" class="diode-icon-button diode-icon-button--quiet" aria-label="Reset theme" title="Reset theme"><diode-icon name="restart"></diode-icon></button>
+    </div>
+    <section>
+      <h3 class="diode-heading">Accent color</h3>
+      <div id="swatches" role="group" aria-label="Accent presets"></div>
+      <div class="color-field">
+        <input id="picker" type="color" aria-label="Choose a custom accent">
+        <input id="hex" class="diode-mono" aria-label="Accent hex value" maxlength="32" spellcheck="false" aria-describedby="error">
+        <span class="diode-support">Hex</span>
+      </div>
+      <p class="diode-error" id="error" role="status"></p>
+    </section>
+    <section id="layout">
+      <h3 class="diode-heading">Layout</h3>
+      <label>Corner radius<output for="radius"></output>
+        <diode-slider><input id="radius" type="range" min="0" max="40" aria-label="Corner radius"></diode-slider>
+      </label>
+      <label>Tile gap<output for="gap"></output>
+        <diode-slider><input id="gap" type="range" min="4" max="20" aria-label="Tile gap"></diode-slider>
+      </label>
+      <label>Screen inset<output for="edge"></output>
+        <diode-slider><input id="edge" type="range" min="12" max="28" aria-label="Screen inset"></diode-slider>
+      </label>
+    </section>
+    <section>
+      <h3 class="diode-heading">Adaptive contrast</h3>
+      <p class="diode-support">Accent text adjusts to stay readable on every surface.</p>
+      <div class="samples">
+        <div class="sample diode" data-theme="light"><span>Light</span><strong>Aa</strong><output aria-label="Minimum light contrast"></output></div>
+        <div class="sample diode" data-theme="dark"><span>Dark</span><strong>Aa</strong><output aria-label="Minimum dark contrast"></output></div>
+      </div>
+    </section>
+    <button class="diode-button" id="restore" hidden>Restore Dotform drawing</button>
+  </aside>
+</main>
+<dialog class="diode-sheet" id="sheet" aria-labelledby="dialog-title">
+  <header><span id="dialog-title" class="diode-title">Export theme</span>
+    <button class="diode-icon-button diode-icon-button--quiet" id="close" aria-label="Close"><diode-icon name="close"></diode-icon></button>
+  </header>
+  <fieldset id="format" class="diode-chips" aria-label="Export format">
+    <label class="diode-chip"><input type="radio" name="format" value="css" checked>CSS</label>
+    <label class="diode-chip"><input type="radio" name="format" value="compose">Compose</label>
+    <label class="diode-chip"><input type="radio" name="format" value="swiftui">SwiftUI</label>
+    <label class="diode-chip"><input type="radio" name="format" value="flutter">Flutter</label>
+    <label class="diode-chip"><input type="radio" name="format" value="json">JSON</label>
+  </fieldset>
+  <p class="diode-support" id="usage"></p>
+  <pre tabindex="0" aria-label="Generated code"><code id="code"></code></pre>
+  <div class="actions">
+    <button class="diode-button" id="copy">Copy code</button>
+    <button class="diode-button diode-button--primary" id="download">Download</button>
+  </div>
+  <span id="status" role="status" class="diode-support"></span>
+</dialog>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

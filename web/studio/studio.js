@@ -192,6 +192,21 @@ const actions = {
   icon: () => xml("ic_foreground.xml", android(drawing())),
   mono: () => xml("ic_monochrome.xml", android(drawing(), { mono: true })),
   glyph: () => copy(`[${drawing().grid.map((r) => `"${r.replace(/[^.]/g, "#")}"`).join(", ")}]`, "Copied, ready to paste into tokens/dots.json."),
+  theme() {
+    const d = drawing();
+    const problem = problems(d)[0];
+    if (problem || !trim(d.grid)) {
+      $("done").textContent = problem || "Draw a dot first.";
+      return;
+    }
+    try {
+      localStorage.setItem("diode-theme-art", stringify(d));
+    } catch {
+      $("done").textContent = "Allow site storage to share your drawing with Theme lab.";
+      return;
+    }
+    location.href = "../theme/";
+  },
   text() {
     $("text").value = stringify(drawing());
     $("text-error").textContent = "";
